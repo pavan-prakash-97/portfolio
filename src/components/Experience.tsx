@@ -137,9 +137,6 @@ export function Experience() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm leading-relaxed text-paper/60">
-                Agile / Scrum teams · API design & integration · Git-based workflows
-              </p>
             </div>
           </Reveal>
         </div>

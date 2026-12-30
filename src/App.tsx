@@ -9,6 +9,7 @@ import { Navbar } from './components/Navbar'
 import { Projects } from './components/Projects'
 import { Services } from './components/Services'
 import { TechStack } from './components/TechStack'
+import { CustomCursor } from './components/ui/CustomCursor'
 
 export default function App() {
   const [connectOpen, setConnectOpen] = useState(false)
@@ -32,6 +33,7 @@ export default function App() {
         </main>
         <Contact />
         <ContactModal open={connectOpen} onClose={closeConnect} />
+        <CustomCursor />
       </div>
     </MotionConfig>
   )

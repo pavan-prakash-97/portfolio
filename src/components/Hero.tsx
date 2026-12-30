@@ -98,6 +98,22 @@ export function Hero() {
       <div className="shell relative flex min-h-[calc(100svh-72px)] flex-col justify-between pb-10 pt-10 sm:pt-16 lg:pb-14 lg:pt-0">
         <div className="flex flex-1 items-start lg:items-center">
           <div className="md:pl-12 lg:pl-20">
+            {/* Terminal prompt chip */}
+            <motion.p
+              aria-hidden
+              className="mb-4 inline-flex items-center gap-2 rounded-full bg-jet/85 py-1.5 pl-3 pr-4 font-mono text-[11px] text-paper/80 backdrop-blur-sm sm:text-xs"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease }}
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-peach/70 motion-reduce:hidden" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-peach" />
+              </span>
+              <span className="text-peach">~/pavan</span>
+              <span className="text-paper/45">$</span>
+              <span>whoami</span>
+            </motion.p>
             <TypingHeadline
               lines={[
                 {
@@ -134,6 +150,7 @@ export function Hero() {
                 <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
                 Download resume
               </a>
+
             </motion.div>
           </div>
         </div>

@@ -126,3 +126,12 @@
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
+
+/* Custom cursor (fine pointers only; enabled by CustomCursor) */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+.has-custom-cursor :is(input, textarea, [contenteditable='true']) {
+  cursor: text !important;
+}
