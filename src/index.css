@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@config '../tailwind.config.ts';
+
+@layer base {
+  :root {
+    --crimson: #B8201B;
+    --jet: #050202;
+    --white: #ffffff;
+    --peach: #fce1d6;
+    --rose: #c75852;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-crimson text-paper font-sans antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--jet);
+    color: var(--peach);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-10;
+  }
+
+  /* Glassmorphic jet surface — crimson stays dominant underneath */
+  .glass {
+    background: rgba(5, 2, 2, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 text-[11px] font-semibold tracking-[0.32em] uppercase text-paper/85;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-8 bg-paper/70;
+  }
+
+  .display {
+    @apply font-display uppercase leading-[0.88] tracking-[-0.01em];
+  }
+
+  .pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold tracking-[0.18em] uppercase transition-colors duration-300;
+  }
+  .pill-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold tracking-[0.18em] uppercase transition-colors duration-300 bg-jet text-paper hover:bg-paper hover:text-jet;
+  }
+  .pill-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold tracking-[0.18em] uppercase transition-colors duration-300 border border-paper/40 text-paper hover:border-paper hover:bg-paper hover:text-jet;
+  }
+
+  /* Cards flip to a white surface on hover — chips follow */
+  .invert-card .chip {
+    @apply transition-colors duration-300;
+  }
+  .invert-card:hover .chip {
+    @apply border-jet/15 bg-jet/5 text-jet;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-paper/15 bg-jet/30 px-2.5 py-1 text-[11px] font-medium tracking-wide text-paper/90;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1.5px var(--jet);
+    color: transparent;
+  }
+  /* Highlighted outline type: peach stroke over a faint jet fill */
+  .text-stroke-peach {
+    -webkit-text-stroke: 2px rgba(252, 225, 214, 0.75);
+    color: rgba(5, 2, 2, 0.22);
+    text-shadow: 0 0 40px rgba(252, 225, 214, 0.12);
+  }
+}
+
+/* Film grain — a tiny inline SVG, fixed, never repainted */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-80px) translateX(-6px) scale(1.15); }
+}
+
+@keyframes carousel-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
